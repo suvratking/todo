@@ -1,6 +1,6 @@
 package com.suvrat.todo.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -22,7 +22,7 @@ public class UserEntity {
     private Integer id;
 
     @ManyToMany(cascade = CascadeType.PERSIST, mappedBy = "userEntities")
-    @JsonBackReference
+    @JsonIgnore
     private Set<Todo> todos = new LinkedHashSet<>();
 
     @Override

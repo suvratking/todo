@@ -1,6 +1,5 @@
 package com.suvrat.todo.entity;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -26,7 +25,6 @@ public class Todo {
     @JoinTable(name = "todo_userEntities",
             joinColumns = @JoinColumn(name = "todo_id"),
             inverseJoinColumns = @JoinColumn(name = "userEntities_id"))
-    @JsonManagedReference
     private Set<UserEntity> userEntities = new LinkedHashSet<>();
 
     public Todo(Long id, String title, boolean completed) {
